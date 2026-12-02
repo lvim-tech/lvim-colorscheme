@@ -7,13 +7,14 @@
 #
 # The rtp points at the repo itself, not a plugin manager's copy — the old
 # ~/.local/share/nvim/lazy path stopped existing and silently generated
-# nothing. lvim-utils rides along (config.lua requires it) from its sibling
-# checkout next to this repo (e.g. ~/development/lua/lvim-utils).
+# nothing. lvim-utils (config.lua requires it) and lvim-ui (theme.lua requires
+# it) ride along from their sibling checkouts next to this repo.
 
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 UTILS=$(cd "$REPO/.." && pwd)/lvim-utils
+UI=$(cd "$REPO/.." && pwd)/lvim-ui
 ONLY=${1:+"'$1'"}
 
 nvim --headless -u NONE \
-    -c "set rtp+=$REPO,$UTILS" \
+    -c "set rtp+=$REPO,$UTILS,$UI" \
     -c "lua require('lvim-colorscheme.extra').generate_themes($ONLY)" +qa

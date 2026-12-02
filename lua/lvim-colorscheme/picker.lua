@@ -182,22 +182,10 @@ local function restore_chrome(snap)
     end
 end
 
---- Report a missing picker dependency without falling back to a non-canonical native selector.
-local function select_fallback()
-    vim.notify(
-        "lvim-colorscheme: lvim-ui is required for the theme picker",
-        vim.log.levels.ERROR,
-        { title = "Colorscheme" }
-    )
-end
-
 function M.open()
     local current_style = active_style()
 
-    local ok, ui = pcall(require, "lvim-ui")
-    if not ok then
-        return select_fallback()
-    end
+    local ui = require("lvim-ui")
 
     -- Build tabs, keeping a reference to the currently-active item so lvim-utils can mark
     -- it with the current_item indicator (󰅂) — comparison is by reference, so the exact

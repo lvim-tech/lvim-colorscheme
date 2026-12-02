@@ -3,10 +3,10 @@
 # Regenerate the gowall palette file under extras/gowall/ (run from the repo root).
 # Equivalent to :lua require("lvim-colorscheme.extra").generate_gowall()
 #
-# Same rtp story as scripts/build: the repo itself plus lvim-utils.
+# Same rtp story as scripts/build: the repo itself plus lvim-utils and lvim-ui.
 
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 
 nvim --headless -u NONE \
-    -c "set rtp+=$REPO,$HOME/lvim-tech/lvim-utils" \
+    -c "set rtp+=$REPO,$HOME/lvim-tech/lvim-utils,$HOME/lvim-tech/lvim-ui" \
     -c "lua require('lvim-colorscheme.extra').generate_gowall()" +qa

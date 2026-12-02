@@ -79,9 +79,8 @@ function M.setup(opts)
     -- light theme left the statusline, the winbar chip and the tree's cursor row as LIGHT strips on a now-dark
     -- screen, while groups the stale veil did not define at all fell back to ns 0 and came back at full,
     -- undimmed colour. Half the screen in the new theme, half in the old one.
-    pcall(function()
-        require("lvim-ui.surface").refresh_backdrop()
-    end)
+    local surface = require("lvim-ui.surface")
+    pcall(surface.refresh_backdrop)
 
     -- `dim_inactive`: point the manager at the new palette AFTER listeners/User autocmds, so the self-themed
     -- dependent groups it copies are already synced. `dim.build` only re-walks the highlight table when a
