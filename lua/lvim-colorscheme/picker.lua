@@ -1,7 +1,6 @@
 -- lvim-colorscheme.picker: the :LvimColorscheme theme picker.
 -- Uses the canonical lvim-ui floating tabs UI (one tab per family, live preview as the cursor
--- moves, 󰅂 on the active style). lvim-ui is required — there is no non-canonical fallback; when
--- it is missing the picker reports the missing dependency and does nothing.
+-- moves, 󰅂 on the active style). lvim-ui is a required dependency.
 --
 ---@module "lvim-colorscheme.picker"
 

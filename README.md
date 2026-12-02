@@ -122,7 +122,7 @@ Each family has four variants: **soft** (lighter dark), **dark** (base), **darke
 
 Requires Neovim >= 0.12, [lvim-utils](https://github.com/lvim-tech/lvim-utils) and
 [lvim-ui](https://github.com/lvim-tech/lvim-ui) — the theme picker and the settings panel both
-render through it.
+render through it. Optional: [lvim-control-center](https://github.com/lvim-tech/lvim-control-center).
 
 ### lvim-installer (recommended)
 
@@ -135,6 +135,9 @@ Install and manage it from the LVIM package manager — open the **Plugins** tab
 lvim-installer installs plugins through Neovim's built-in `vim.pack`, so no external plugin manager is needed.
 
 ### Native (vim.pack)
+
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) installs and loads the required plugins by itself (from
+`pack.lua`); other plugin managers do not, so list them as below.
 
 ```lua
 vim.pack.add({
@@ -262,10 +265,9 @@ require("lvim-colorscheme").setup({
 :LvimColorscheme
 ```
 
-Opens a floating panel organised by family (via [lvim-utils](https://github.com/lvim-tech/lvim-utils)),
+Opens a floating panel organised by family (via [lvim-ui](https://github.com/lvim-tech/lvim-ui)),
 with **live preview** — the theme applies as you move between variants and is restored if
-you cancel. The currently active theme is marked with `󰅂`. When lvim-utils is not installed
-it falls back to `vim.ui.select`, so there is no hard dependency.
+you cancel. The currently active theme is marked with `󰅂`.
 
 | Key           | Action                            |
 | ------------- | --------------------------------- |
