@@ -43,9 +43,9 @@ function M.generate(colors)
         "scratchpad_color=" .. argb(colors.green),
         "global_color=" .. argb(colors.purple),
         "overlay_color=" .. argb(colors.teal),
-        -- The tab bar of the monocle and deck layouts: green for the focused
+        -- The tab bar of the monocle and deck layouts: the focus yellow for the focused
         -- tab, the dark grey of the background for the others.
-        "tab_bar_decorate_focus_bg_color=" .. argb(colors.green),
+        "tab_bar_decorate_focus_bg_color=" .. argb(colors.yellow_dark),
         "tab_bar_decorate_focus_fg_color=" .. argb(colors.bg_dark),
         "tab_bar_decorate_bg_color=" .. argb(colors.bg),
         "tab_bar_decorate_fg_color=" .. argb(colors.green_dark),
