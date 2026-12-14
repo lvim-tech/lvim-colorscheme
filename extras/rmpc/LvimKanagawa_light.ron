@@ -1,0 +1,40 @@
+// Lvim Colorscheme KanagawaLight
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+(
+    background_color: None,
+    text_color: "#4e6767",
+    header_background_color: None,
+    modal_background_color: "#dadada",
+    preview_label_style: (fg: "#6f6145"),
+    preview_metadata_group_style: (fg: "#6f6145", modifiers: "Bold"),
+    highlighted_item_style: (fg: "#506285", modifiers: "Bold"),
+    current_item_style: (fg: "#4b6f72", bg: "#e9e9e9", modifiers: "Bold"),
+    borders_style: (fg: "#899875"),
+    highlight_border_style: (fg: "#506285"),
+    level_styles: (
+        info: (fg: "#4f5f81", bg: "#dadada"),
+        warn: (fg: "#6c5e44", bg: "#dadada"),
+        error: (fg: "#904b4b", bg: "#dadada"),
+        debug: (fg: "#576347", bg: "#dadada"),
+        trace: (fg: "#874f4b", bg: "#dadada"),
+    ),
+    progress_bar: (
+        symbols: ["█", "█", "█", " ", "█"],
+        track_style: (fg: "#777798"),
+        elapsed_style: (fg: "#506285"),
+        thumb_style: (fg: "#506285"),
+        use_track_when_empty: true,
+    ),
+    scrollbar: (
+        symbols: ["│", "█", "▲", "▼"],
+        track_style: (fg: "#777798"),
+        ends_style: (fg: "#777798"),
+        thumb_style: (fg: "#506285"),
+    ),
+    tab_bar: (
+        active_style: (fg: "#fcfcfc", bg: "#6385c2", modifiers: "Bold"),
+        inactive_style: (fg: "#777798"),
+    ),
+)

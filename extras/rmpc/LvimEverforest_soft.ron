@@ -1,0 +1,40 @@
+// Lvim Colorscheme EverforestSoft
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+(
+    background_color: None,
+    text_color: "#899884",
+    header_background_color: None,
+    modal_background_color: "#272c2c",
+    preview_label_style: (fg: "#af9e6b"),
+    preview_metadata_group_style: (fg: "#af9e6b", modifiers: "Bold"),
+    highlighted_item_style: (fg: "#32a0cc", modifiers: "Bold"),
+    current_item_style: (fg: "#8e9f8b", bg: "#2d3434", modifiers: "Bold"),
+    borders_style: (fg: "#595d31"),
+    highlight_border_style: (fg: "#32a0cc"),
+    level_styles: (
+        info: (fg: "#359dc7", bg: "#272c2c"),
+        warn: (fg: "#af9e6b", bg: "#272c2c"),
+        error: (fg: "#e46e6e", bg: "#272c2c"),
+        debug: (fg: "#94992b", bg: "#272c2c"),
+        trace: (fg: "#cc7d62", bg: "#272c2c"),
+    ),
+    progress_bar: (
+        symbols: ["█", "█", "█", " ", "█"],
+        track_style: (fg: "#717e6a"),
+        elapsed_style: (fg: "#32a0cc"),
+        thumb_style: (fg: "#32a0cc"),
+        use_track_when_empty: true,
+    ),
+    scrollbar: (
+        symbols: ["│", "█", "▲", "▼"],
+        track_style: (fg: "#717e6a"),
+        ends_style: (fg: "#717e6a"),
+        thumb_style: (fg: "#32a0cc"),
+    ),
+    tab_bar: (
+        active_style: (fg: "#aefdfd", bg: "#42728b", modifiers: "Bold"),
+        inactive_style: (fg: "#717e6a"),
+    ),
+)

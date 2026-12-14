@@ -1,0 +1,40 @@
+// Lvim Colorscheme TokyonightLight
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+(
+    background_color: None,
+    text_color: "#4e6767",
+    header_background_color: None,
+    modal_background_color: "#dadada",
+    preview_label_style: (fg: "#6e6050"),
+    preview_metadata_group_style: (fg: "#6e6050", modifiers: "Bold"),
+    highlighted_item_style: (fg: "#546182", modifiers: "Bold"),
+    current_item_style: (fg: "#4b6f72", bg: "#e9e9e9", modifiers: "Bold"),
+    borders_style: (fg: "#849276"),
+    highlight_border_style: (fg: "#546182"),
+    level_styles: (
+        info: (fg: "#525e7e", bg: "#dadada"),
+        warn: (fg: "#6b5e4e", bg: "#dadada"),
+        error: (fg: "#884c56", bg: "#dadada"),
+        debug: (fg: "#56624b", bg: "#dadada"),
+        trace: (fg: "#6a5394", bg: "#dadada"),
+    ),
+    progress_bar: (
+        symbols: ["█", "█", "█", " ", "█"],
+        track_style: (fg: "#747b9a"),
+        elapsed_style: (fg: "#546182"),
+        thumb_style: (fg: "#546182"),
+        use_track_when_empty: true,
+    ),
+    scrollbar: (
+        symbols: ["│", "█", "▲", "▼"],
+        track_style: (fg: "#747b9a"),
+        ends_style: (fg: "#747b9a"),
+        thumb_style: (fg: "#546182"),
+    ),
+    tab_bar: (
+        active_style: (fg: "#fcfcfc", bg: "#6579ac", modifiers: "Bold"),
+        inactive_style: (fg: "#747b9a"),
+    ),
+)

@@ -1,0 +1,40 @@
+// Lvim Colorscheme NordDark
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+(
+    background_color: None,
+    text_color: "#b3bac6",
+    header_background_color: None,
+    modal_background_color: "#1f242d",
+    preview_label_style: (fg: "#c3a870"),
+    preview_metadata_group_style: (fg: "#c3a870", modifiers: "Bold"),
+    highlighted_item_style: (fg: "#7990a8", modifiers: "Bold"),
+    current_item_style: (fg: "#b4bac6", bg: "#252a33", modifiers: "Bold"),
+    borders_style: (fg: "#67785c"),
+    highlight_border_style: (fg: "#7990a8"),
+    level_styles: (
+        info: (fg: "#778da5", bg: "#1f242d"),
+        warn: (fg: "#c3a870", bg: "#1f242d"),
+        error: (fg: "#b77c82", bg: "#1f242d"),
+        debug: (fg: "#879978", bg: "#1f242d"),
+        trace: (fg: "#a2869d", bg: "#1f242d"),
+    ),
+    progress_bar: (
+        symbols: ["█", "█", "█", " ", "█"],
+        track_style: (fg: "#6e798e"),
+        elapsed_style: (fg: "#7990a8"),
+        thumb_style: (fg: "#7990a8"),
+        use_track_when_empty: true,
+    ),
+    scrollbar: (
+        symbols: ["│", "█", "▲", "▼"],
+        track_style: (fg: "#6e798e"),
+        ends_style: (fg: "#6e798e"),
+        thumb_style: (fg: "#7990a8"),
+    ),
+    tab_bar: (
+        active_style: (fg: "#fbfcff", bg: "#73889e", modifiers: "Bold"),
+        inactive_style: (fg: "#6e798e"),
+    ),
+)

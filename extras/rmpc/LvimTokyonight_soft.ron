@@ -1,0 +1,40 @@
+// Lvim Colorscheme TokyonightSoft
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+(
+    background_color: None,
+    text_color: "#b2b6c7",
+    header_background_color: None,
+    modal_background_color: "#1e212a",
+    preview_label_style: (fg: "#b79d7b"),
+    preview_metadata_group_style: (fg: "#b79d7b", modifiers: "Bold"),
+    highlighted_item_style: (fg: "#728ac6", modifiers: "Bold"),
+    current_item_style: (fg: "#b5b9ca", bg: "#242730", modifiers: "Bold"),
+    borders_style: (fg: "#5b6a50"),
+    highlight_border_style: (fg: "#728ac6"),
+    level_styles: (
+        info: (fg: "#6f87c4", bg: "#1e212a"),
+        warn: (fg: "#b79d7b", bg: "#1e212a"),
+        error: (fg: "#ca6e7e", bg: "#1e212a"),
+        debug: (fg: "#7c906a", bg: "#1e212a"),
+        trace: (fg: "#937ebd", bg: "#1e212a"),
+    ),
+    progress_bar: (
+        symbols: ["█", "█", "█", " ", "█"],
+        track_style: (fg: "#6a7190"),
+        elapsed_style: (fg: "#728ac6"),
+        thumb_style: (fg: "#728ac6"),
+        use_track_when_empty: true,
+    ),
+    scrollbar: (
+        symbols: ["│", "█", "▲", "▼"],
+        track_style: (fg: "#6a7190"),
+        ends_style: (fg: "#6a7190"),
+        thumb_style: (fg: "#728ac6"),
+    ),
+    tab_bar: (
+        active_style: (fg: "#fafbff", bg: "#6073a4", modifiers: "Bold"),
+        inactive_style: (fg: "#6a7190"),
+    ),
+)

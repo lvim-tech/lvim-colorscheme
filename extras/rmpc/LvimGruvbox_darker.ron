@@ -1,0 +1,40 @@
+// Lvim Colorscheme GruvboxDarker
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+(
+    background_color: None,
+    text_color: "#928373",
+    header_background_color: None,
+    modal_background_color: "#1a1918",
+    preview_label_style: (fg: "#af9e6b"),
+    preview_metadata_group_style: (fg: "#af9e6b", modifiers: "Bold"),
+    highlighted_item_style: (fg: "#4c8aaa", modifiers: "Bold"),
+    current_item_style: (fg: "#968a7c", bg: "#201f1e", modifiers: "Bold"),
+    borders_style: (fg: "#575935"),
+    highlight_border_style: (fg: "#4c8aaa"),
+    level_styles: (
+        info: (fg: "#4c8aaa", bg: "#1a1918"),
+        warn: (fg: "#af9e6b", bg: "#1a1918"),
+        error: (fg: "#db5656", bg: "#1a1918"),
+        debug: (fg: "#828546", bg: "#1a1918"),
+        trace: (fg: "#bb755e", bg: "#1a1918"),
+    ),
+    progress_bar: (
+        symbols: ["█", "█", "█", " ", "█"],
+        track_style: (fg: "#837263"),
+        elapsed_style: (fg: "#4c8aaa"),
+        thumb_style: (fg: "#4c8aaa"),
+        use_track_when_empty: true,
+    ),
+    scrollbar: (
+        symbols: ["│", "█", "▲", "▼"],
+        track_style: (fg: "#837263"),
+        ends_style: (fg: "#837263"),
+        thumb_style: (fg: "#4c8aaa"),
+    ),
+    tab_bar: (
+        active_style: (fg: "#faeee3", bg: "#497188", modifiers: "Bold"),
+        inactive_style: (fg: "#837263"),
+    ),
+)

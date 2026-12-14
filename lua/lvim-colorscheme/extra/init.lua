@@ -124,6 +124,7 @@ M.extras = {
   nushell         = { ext = "nu", url = "https://www.nushell.sh", label = "Nushell", group = "shell" },
   procs           = { ext = "toml", url = "https://github.com/dalance/procs", label = "Procs", group = "system" },
   ripgrep         = { ext = "conf", url = "https://github.com/BurntSushi/ripgrep", label = "Ripgrep", group = "files" },
+  rmpc            = { ext = "ron", url = "https://github.com/mierak/rmpc", label = "Rmpc", group = "media" },
   tealdeer        = { ext = "toml", url = "https://github.com/tealdeer-rs/tealdeer", label = "Tealdeer", group = "misc" },
   termusic        = { ext = "yml", url = "https://github.com/tramhao/termusic", label = "Termusic", group = "media" },
   trippy          = { ext = "toml", url = "https://github.com/fujiapple852/trippy", label = "Trippy", group = "network" },
