@@ -27,7 +27,7 @@ when the plugin's color logic changes the version is bumped so the cache
 regenerates on next load. Applying a theme fires |User| `LvimColorscheme`, so
 palette-driven plugins (e.g. lvim-utils) can re-theme themselves live.
 
-Requires Neovim >= 0.12, lvim-ui and lvim-utils. Optional:
+Requires Neovim >= 0.13, lvim-ui and lvim-utils. Optional:
 lvim-control-center.
 lvim-pack installs and loads the required plugins by itself (from pack.lua);
 other plugin managers do not, so list them yourself.
