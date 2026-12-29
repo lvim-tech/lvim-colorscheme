@@ -123,7 +123,7 @@ end
 ---@param bg_light string  the palette's own next surface up — read for its DIRECTION only
 ---@param near number  contrast ratio against `bg` for the first step
 ---@param far number  and for the second
----@return string, string
+---@return string, string, integer  the two steps, then the direction both took: 1 up, -1 down
 local function surfaces(bg, bg_light, near, far)
     local hsluv = require("lvim-colorscheme.hsluv")
     local base = hsluv.hex_to_hsluv(bg)
@@ -153,7 +153,7 @@ local function surfaces(bg, bg_light, near, far)
     local up = hsluv.hex_to_hsluv(bg_light)[3] >= base[3] and 1 or -1
     local _, room = walk(up, far)
     local dir = room and up or -up
-    return (walk(dir, near)), (walk(dir, far))
+    return (walk(dir, near)), (walk(dir, far)), dir
 end
 
 --- @param colors ColorScheme
@@ -172,6 +172,11 @@ function M.generate(colors, _, _)
     -- The vocabulary refers to the palette through var() rather than repeating
     -- the hex. Overriding one palette line by hand then re-colours everything
     -- derived from it, which is the only edit a person is likely to want.
+    -- Values that more than one name below takes, computed once so the two cannot drift apart.
+    local ui_fg = util.ensure_contrast(colors.fg, colors.bg, 4.5)
+    local text_orange = util.ensure_contrast(colors.orange, colors.bg, 4.5)
+    local raised, raised_more, direction = surfaces(colors.bg, colors.bg_light, 1.22, 1.45)
+
     local bru = util.template(
         [[
 /* ${_style_name} — GENERATED for bru. Loaded as bru://chrome/theme.css. */
@@ -420,12 +425,38 @@ function M.generate(colors, _, _)
     --statusbar-keystring-fg: ${bru_text_purple};
     --statusbar-percentage-fg: var(--ui-fg-dim);
     --statusbar-tabindex-fg: var(--ui-fg-dim);
+
+    /* motion-ui's three anchors — background, text, accent — and the mode they
+       are read in, with the optional border, line and pinned surfaces. bru hands
+       the browser plugins of motion-ui these literally, so every value here is a
+       hex and none is a var(): motion-ui builds its whole palette from them and
+       cannot resolve a reference.
+       Nothing above reads these and they read nothing above, which is why the
+       old names are untouched. Each one is a value this file already decides:
+       the text is `--ui-fg`, already walked to 4.5:1 on `--bg`, not the raw
+       `--fg`; the accent is the colour the completion match is drawn in. */
+    --motion-mode: ${bru_motion_mode};
+    --motion-bg: ${bg};
+    --motion-fg: ${bru_ui_fg};
+    --motion-accent: ${bru_text_orange};
+    --motion-border: ${bg_soft_dark};
+    --motion-line: ${bru_ui_fg};
+    --motion-overlay: ${bru_raised};
+    --motion-selected: ${bru_raised_more};
+    --motion-hue-red: ${red};
+    --motion-hue-amber: ${yellow};
+    --motion-hue-green: ${green};
+    --motion-hue-blue: ${blue};
+    --motion-hue-cyan: ${cyan};
+    --motion-hue-purple: ${purple};
+    --motion-hue-orange: ${orange};
+    --motion-hue-teal: ${teal};
 }
 ]],
         vim.tbl_extend("force", colors, {
             -- Floored against --bg, which is what the tab strip, the status bar and the
             -- completion rows are all painted on.
-            bru_ui_fg = util.ensure_contrast(colors.fg, colors.bg, 4.5),
+            bru_ui_fg = ui_fg,
             -- The pill text, decided once against the *brightest* pill: whatever reads on the
             -- lightest background reads on the darker ones too, so one value serves all ten
             -- modes and the CSS needs no rule per mode for the foreground.
@@ -489,7 +520,7 @@ function M.generate(colors, _, _)
             bru_text_red = util.ensure_contrast(colors.red, colors.bg, 4.5),
             bru_text_green = util.ensure_contrast(colors.green, colors.bg, 4.5),
             bru_text_yellow = util.ensure_contrast(colors.yellow, colors.bg, 4.5),
-            bru_text_orange = util.ensure_contrast(colors.orange, colors.bg, 4.5),
+            bru_text_orange = text_orange,
             bru_text_cyan = util.ensure_contrast(colors.cyan, colors.bg, 4.5),
             bru_text_purple = util.ensure_contrast(colors.purple, colors.bg, 4.5),
             bru_text_blue = util.ensure_contrast(colors.blue, colors.bg, 4.5),
@@ -605,8 +636,11 @@ function M.generate(colors, _, _)
 
             -- The two surface steps a page needs — see `surfaces` for the two measurements the
             -- numbers come from, and for why the direction is not simply "lighter".
-            bru_raised = select(1, surfaces(colors.bg, colors.bg_light, 1.22, 1.45)),
-            bru_raised_more = select(2, surfaces(colors.bg, colors.bg_light, 1.22, 1.45)),
+            bru_raised = raised,
+            bru_raised_more = raised_more,
+            -- Light exactly where `surfaces` had to walk DOWN to find room for a step: the same
+            -- decision, read once rather than guessed again from the background's luminance.
+            bru_motion_mode = direction < 0 and "light" or "dark",
         })
     )
     return bru

@@ -2,12 +2,12 @@
 
 :root {
     /* Palette — the lvim-colorscheme keys, unchanged. */
-    --bg-light: #282f35;
-    --bg-soft-light: #232a2f;
-    --bg: #1f2529;
-    --bg-soft-dark: #1b2023;
-    --bg-dark: #161b1d;
-    --bg-highlight: #242a2f;
+    --bg-light: #1f2626;
+    --bg-soft-light: #1d2424;
+    --bg: #1b2121;
+    --bg-soft-dark: #191e1e;
+    --bg-dark: #171c1c;
+    --bg-highlight: #1d2424;
 
     /* Derived, not palette: **a surface that reads as one step above the page.**
        The palette's own tiers sit 1.06:1 apart, which an editor wants and a web
@@ -16,8 +16,8 @@
        These are what a per-site stylesheet names for a card, a search bar or a
        popup, so that "raised" means the same thing on all 49 palettes and nothing
        has to guess a percentage against one of them. */
-    --raised: #28353c;
-    --raised-more: #2e414b;
+    --raised: #253333;
+    --raised-more: #2a4040;
 
     /* The palette's own foreground is made for reading code in an editor for
        hours; against a chrome strip it measures around 2.3:1, and a reader
@@ -27,13 +27,13 @@
        makes for exactly this reason. Every interface text colour below points
        here rather than at --fg; --fg itself stays verbatim, because a page or a
        hand-written override still wants the palette's own answer. */
-    --ui-fg: #82907d;
+    --ui-fg: #7e8a79;
     /* The text on a mode pill: whichever of the theme's own dark and a plain
        white reads better on the pills themselves. `lvim-hud`'s `pill_on`
        (chrome/init.lua:73) makes exactly this choice for the statusline, and
        the two must not disagree — they are the same word on the same screen. */
-    --pill-fg: #1f2529;
-    --ui-fg-dim: #899c7f;
+    --pill-fg: #1b2121;
+    --ui-fg-dim: #809177;
 
     --fg-light: #839180;
     --fg-soft-light: #7e8b7a;
@@ -61,11 +61,11 @@
     --completion-category-bg: var(--bg);
     --completion-category-border-top: var(--bg);
     --completion-category-border-bottom: var(--bg);
-    --completion-item-selected-fg: #8b9b86;
+    --completion-item-selected-fg: #82907d;
     --completion-item-selected-bg: var(--bg-light);
     --completion-item-selected-border-top: var(--bg-light);
     --completion-item-selected-border-bottom: var(--bg-light);
-    --completion-item-selected-match-fg: #979b28;
+    --completion-item-selected-match-fg: #8c9031;
     --completion-match-fg: #cc7942;
     --completion-scrollbar-fg: var(--ui-fg);
     --completion-scrollbar-bg: var(--bg);
@@ -76,7 +76,7 @@
     --contextmenu-menu-bg: var(--bg);
     --contextmenu-menu-fg: var(--ui-fg);
     --contextmenu-selected-bg: var(--bg-light);
-    --contextmenu-selected-fg: #8b9b86;
+    --contextmenu-selected-fg: #82907d;
 
     /* c.colors.downloads.* */
     --downloads-bar-bg: var(--bg);
@@ -91,12 +91,12 @@
     --downloads-error-bg: #c64e4e;
 
     /* c.colors.hints.* */
-    --hints-fg: #1f2529;
+    --hints-fg: #1b2121;
     --hints-bg: #c3ab58;
     --hints-match-fg: #404040;
 
     /* c.colors.keyhint.* */
-    --keyhint-fg: #8e879f;
+    --keyhint-fg: #8c849d;
     --keyhint-suffix-fg: var(--ui-fg);
     --keyhint-bg: var(--bg);
 
@@ -104,7 +104,7 @@
     --messages-error-fg: #ffffff;
     --messages-error-bg: #c64e4e;
     --messages-error-border: #c64e4e;
-    --messages-warning-fg: #1f2529;
+    --messages-warning-fg: #1b2121;
     --messages-warning-bg: #cc7942;
     --messages-warning-border: #cc7942;
     --messages-info-fg: var(--ui-fg);
@@ -112,10 +112,10 @@
     --messages-info-border: var(--bg);
 
     /* c.colors.prompts.* */
-    --prompts-fg: #8b9b86;
+    --prompts-fg: #82907d;
     --prompts-border: var(--bg);
     --prompts-bg: var(--bg-soft-light);
-    --prompts-selected-fg: #8b9b86;
+    --prompts-selected-fg: #82907d;
     --prompts-selected-bg: var(--bg-light);
 
     /* c.colors.statusbar.* */
@@ -188,10 +188,10 @@
     --mode-yesno-bg: #a18ec9;
     --statusbar-progress-bg: var(--cyan);
     --statusbar-url-fg: var(--ui-fg);
-    --statusbar-url-error-fg: #e16666;
-    --statusbar-url-hover-fg: #5d9a65;
+    --statusbar-url-error-fg: #de5e5e;
+    --statusbar-url-hover-fg: #5b9463;
     --statusbar-url-success-http-fg: #af9e6b;
-    --statusbar-url-success-https-fg: #8c9031;
+    --statusbar-url-success-https-fg: #8a8e33;
     --statusbar-url-warn-fg: #cc7942;
 
     /* c.colors.tabs.* */
@@ -207,7 +207,7 @@
     --tabs-indicator-stop: #488b52;
     --tabs-indicator-error: #eb4d4d;
     --tabs-indicator-system: transparent;
-    --tabs-odd-fg: #8b9b86;
+    --tabs-odd-fg: #82907d;
     --tabs-odd-bg: var(--bg-soft-light);
     --tabs-even-fg: var(--ui-fg);
     --tabs-even-bg: var(--bg);
@@ -217,18 +217,18 @@
        find and an eye cannot, which is what was reported. The surface is a
        measured step now, and the text on it is floored higher than the text on a
        tab that is merely open, so the active tab is brighter in both. */
-    --tabs-selected-odd-fg: #bddab3;
-    --tabs-selected-odd-bg: #2e414b;
-    --tabs-selected-even-fg: #bddab3;
-    --tabs-selected-even-bg: #2e414b;
-    --tabs-pinned-odd-fg: #8b9b86;
+    --tabs-selected-odd-fg: #bbd7b1;
+    --tabs-selected-odd-bg: #2a4040;
+    --tabs-selected-even-fg: #bbd7b1;
+    --tabs-selected-even-bg: #2a4040;
+    --tabs-pinned-odd-fg: #82907d;
     --tabs-pinned-odd-bg: var(--bg-soft-light);
     --tabs-pinned-even-fg: var(--ui-fg);
     --tabs-pinned-even-bg: var(--bg);
-    --tabs-pinned-selected-odd-fg: #bddab3;
-    --tabs-pinned-selected-odd-bg: #2e414b;
-    --tabs-pinned-selected-even-fg: #bddab3;
-    --tabs-pinned-selected-even-bg: #2e414b;
+    --tabs-pinned-selected-odd-fg: #bbd7b1;
+    --tabs-pinned-selected-odd-bg: #2a4040;
+    --tabs-pinned-selected-even-fg: #bbd7b1;
+    --tabs-pinned-selected-even-bg: #2a4040;
 
     /* c.colors.tooltip.* */
     --tooltip-bg: var(--bg-soft-light);
@@ -241,7 +241,33 @@
     --tabs-bar-border: var(--bg-soft-dark);
     --statusbar-border: var(--bg-soft-dark);
     --completion-border: var(--bg-soft-dark);
-    --statusbar-keystring-fg: #8e879f;
+    --statusbar-keystring-fg: #8c849d;
     --statusbar-percentage-fg: var(--ui-fg-dim);
     --statusbar-tabindex-fg: var(--ui-fg-dim);
+
+    /* motion-ui's three anchors — background, text, accent — and the mode they
+       are read in, with the optional border, line and pinned surfaces. bru hands
+       the browser plugins of motion-ui these literally, so every value here is a
+       hex and none is a var(): motion-ui builds its whole palette from them and
+       cannot resolve a reference.
+       Nothing above reads these and they read nothing above, which is why the
+       old names are untouched. Each one is a value this file already decides:
+       the text is `--ui-fg`, already walked to 4.5:1 on `--bg`, not the raw
+       `--fg`; the accent is the colour the completion match is drawn in. */
+    --motion-mode: dark;
+    --motion-bg: #1b2121;
+    --motion-fg: #7e8a79;
+    --motion-accent: #cc7942;
+    --motion-border: #191e1e;
+    --motion-line: #7e8a79;
+    --motion-overlay: #253333;
+    --motion-selected: #2a4040;
+    --motion-hue-red: #cb4f4f;
+    --motion-hue-amber: #af9e6b;
+    --motion-hue-green: #75783a;
+    --motion-hue-blue: #42728b;
+    --motion-hue-cyan: #527a57;
+    --motion-hue-purple: #635d71;
+    --motion-hue-orange: #cc7942;
+    --motion-hue-teal: #357b6d;
 }

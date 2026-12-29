@@ -244,4 +244,30 @@
     --statusbar-keystring-fg: #9a85bc;
     --statusbar-percentage-fg: var(--ui-fg-dim);
     --statusbar-tabindex-fg: var(--ui-fg-dim);
+
+    /* motion-ui's three anchors — background, text, accent — and the mode they
+       are read in, with the optional border, line and pinned surfaces. bru hands
+       the browser plugins of motion-ui these literally, so every value here is a
+       hex and none is a var(): motion-ui builds its whole palette from them and
+       cannot resolve a reference.
+       Nothing above reads these and they read nothing above, which is why the
+       old names are untouched. Each one is a value this file already decides:
+       the text is `--ui-fg`, already walked to 4.5:1 on `--bg`, not the raw
+       `--fg`; the accent is the colour the completion match is drawn in. */
+    --motion-mode: dark;
+    --motion-bg: #1d2837;
+    --motion-fg: #bcbdbd;
+    --motion-accent: #c88e62;
+    --motion-border: #1b2635;
+    --motion-line: #bcbdbd;
+    --motion-overlay: #203853;
+    --motion-selected: #1c446a;
+    --motion-hue-red: #b26377;
+    --motion-hue-amber: #bba76f;
+    --motion-hue-green: #7b998a;
+    --motion-hue-blue: #6885ad;
+    --motion-hue-cyan: #69a3a4;
+    --motion-hue-purple: #8670a7;
+    --motion-hue-orange: #c88e62;
+    --motion-hue-teal: #66a492;
 }
