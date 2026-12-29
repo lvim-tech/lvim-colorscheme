@@ -252,22 +252,26 @@
        cannot resolve a reference.
        Nothing above reads these and they read nothing above, which is why the
        old names are untouched. Each one is a value this file already decides:
-       the text is `--ui-fg`, already walked to 4.5:1 on `--bg`, not the raw
-       `--fg`; the accent is the colour the completion match is drawn in. */
+       the text is the palette's `--fg` walked to 4.5:1 on the hardest of `--bg`,
+       `--motion-overlay` and `--motion-selected`, so it reads on all three; the
+       accent is the completion match's colour held to 3:1 on the same three, and a
+       hue is held to 3:1 on the overlay a toast is drawn on. */
     --motion-mode: light;
     --motion-bg: #E4E4E4;
-    --motion-fg: #506969;
+    --motion-fg: #405050;
+    --motion-overlay-text: #405050;
+    --motion-selected-text: #405050;
     --motion-accent: #785e52;
     --motion-border: #dfdfdf;
     --motion-line: #506969;
     --motion-overlay: #cecece;
     --motion-selected: #bdbdbd;
     --motion-hue-red: #a45a6d;
-    --motion-hue-amber: #8a7b5e;
+    --motion-hue-amber: #7e7159;
     --motion-hue-green: #557153;
-    --motion-hue-blue: #6279a4;
+    --motion-hue-blue: #5d7198;
     --motion-hue-cyan: #557278;
-    --motion-hue-purple: #9078ad;
-    --motion-hue-orange: #ac8068;
+    --motion-hue-purple: #81699d;
+    --motion-hue-orange: #8c6c5b;
     --motion-hue-teal: #55736e;
 }

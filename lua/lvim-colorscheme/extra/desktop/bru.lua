@@ -177,6 +177,23 @@ function M.generate(colors, _, _)
     local text_orange = util.ensure_contrast(colors.orange, colors.bg, 4.5)
     local raised, raised_more, direction = surfaces(colors.bg, colors.bg_light, 1.22, 1.45)
 
+    -- motion-ui paints with exactly these colours and corrects nothing, so the theme has to
+    -- guarantee that text reads on every surface it can stand on. `--ui-fg` is floored against
+    -- `--bg` alone, and `--raised` / `--raised-more` sit a measured step from it — towards the
+    -- text on a dark theme — which is what took 25 of 48 styles under 4.5:1 on the overlay and
+    -- every one under it on the selected row. The floor goes against whichever of the three
+    -- surfaces is nearest the text in luminance, and clearing that clears the other two.
+    local motion_surfaces = { colors.bg, raised, raised_more }
+    local motion_fg = util.ensure_contrast(colors.fg, util.hardest(colors.fg, unpack(motion_surfaces)), 4.5)
+    -- An accent stands as text on a highlighted row, on all three, and 3:1 is the floor for
+    -- large or bold text, which is what a menu's accent is. It starts from the colour bru's own
+    -- completion match already uses, so the two stay the same hue.
+    local motion_accent = util.ensure_contrast(text_orange, util.hardest(text_orange, unpack(motion_surfaces)), 3)
+    -- A hue is a toast's bar and icon, drawn on the overlay only.
+    local function motion_hue(color)
+        return util.ensure_contrast(color, raised, 3)
+    end
+
     local bru = util.template(
         [[
 /* ${_style_name} — GENERATED for bru. Loaded as bru://chrome/theme.css. */
@@ -433,24 +450,28 @@ function M.generate(colors, _, _)
        cannot resolve a reference.
        Nothing above reads these and they read nothing above, which is why the
        old names are untouched. Each one is a value this file already decides:
-       the text is `--ui-fg`, already walked to 4.5:1 on `--bg`, not the raw
-       `--fg`; the accent is the colour the completion match is drawn in. */
+       the text is the palette's `--fg` walked to 4.5:1 on the hardest of `--bg`,
+       `--motion-overlay` and `--motion-selected`, so it reads on all three; the
+       accent is the completion match's colour held to 3:1 on the same three, and a
+       hue is held to 3:1 on the overlay a toast is drawn on. */
     --motion-mode: ${bru_motion_mode};
     --motion-bg: ${bg};
-    --motion-fg: ${bru_ui_fg};
-    --motion-accent: ${bru_text_orange};
+    --motion-fg: ${bru_motion_fg};
+    --motion-overlay-text: ${bru_motion_fg};
+    --motion-selected-text: ${bru_motion_fg};
+    --motion-accent: ${bru_motion_accent};
     --motion-border: ${bg_soft_dark};
     --motion-line: ${bru_ui_fg};
     --motion-overlay: ${bru_raised};
     --motion-selected: ${bru_raised_more};
-    --motion-hue-red: ${red};
-    --motion-hue-amber: ${yellow};
-    --motion-hue-green: ${green};
-    --motion-hue-blue: ${blue};
-    --motion-hue-cyan: ${cyan};
-    --motion-hue-purple: ${purple};
-    --motion-hue-orange: ${orange};
-    --motion-hue-teal: ${teal};
+    --motion-hue-red: ${bru_motion_red};
+    --motion-hue-amber: ${bru_motion_amber};
+    --motion-hue-green: ${bru_motion_green};
+    --motion-hue-blue: ${bru_motion_blue};
+    --motion-hue-cyan: ${bru_motion_cyan};
+    --motion-hue-purple: ${bru_motion_purple};
+    --motion-hue-orange: ${bru_motion_orange};
+    --motion-hue-teal: ${bru_motion_teal};
 }
 ]],
         vim.tbl_extend("force", colors, {
@@ -641,6 +662,16 @@ function M.generate(colors, _, _)
             -- Light exactly where `surfaces` had to walk DOWN to find room for a step: the same
             -- decision, read once rather than guessed again from the background's luminance.
             bru_motion_mode = direction < 0 and "light" or "dark",
+            bru_motion_fg = motion_fg,
+            bru_motion_accent = motion_accent,
+            bru_motion_red = motion_hue(colors.red),
+            bru_motion_amber = motion_hue(colors.yellow),
+            bru_motion_green = motion_hue(colors.green),
+            bru_motion_blue = motion_hue(colors.blue),
+            bru_motion_cyan = motion_hue(colors.cyan),
+            bru_motion_purple = motion_hue(colors.purple),
+            bru_motion_orange = motion_hue(colors.orange),
+            bru_motion_teal = motion_hue(colors.teal),
         })
     )
     return bru
